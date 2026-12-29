@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #1c1020;
+    background-image:
+      radial-gradient(rgba(255, 206, 226, 0.055) 1.25px, transparent 1.25px),
+      radial-gradient(rgba(253, 230, 138, 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+    color: #fff4f8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cute-card {
+  box-shadow:
+    0 12px 32px -18px rgba(10, 2, 14, 0.72),
+    inset 0 1px 0 rgba(255, 228, 240, 0.08);
+}
+
+.cute-lace-divider {
+  height: 10px;
+  background-image: radial-gradient(circle at 8px 5px, rgba(255, 198, 220, 0.34) 2px, transparent 2.5px);
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+}
+
+@keyframes winter-snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0) rotate(12deg);
+  }
+  88% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-6px, 110vh, 0) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes disc-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes gentle-twinkle {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.winter-flake {
+  animation-name: winter-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.disc-spin {
+  animation: disc-spin 8s linear infinite;
+  will-change: transform;
+}
+
+.cute-float {
+  animation: gentle-float 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cute-twinkle {
+  animation: gentle-twinkle 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-flake {
+    animation: none;
+    opacity: 0.25;
+  }
+  .disc-spin,
+  .cute-float,
+  .cute-twinkle {
+    animation: none;
+  }
+}

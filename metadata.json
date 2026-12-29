@@ -1,0 +1,6 @@
+{
+  "name": "VelvetBot — Unified Discord Bot Suite",
+  "description": "All-in-one Discord bot combining Mimu economy & autoresponders, Greed moderation & snipe, Bleed antinuke & logging, and an interactive custom role adder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
